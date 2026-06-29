@@ -1,6 +1,0 @@
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:514:static Bool lorieRRScreenSetSize(ScreenPtr pScreen, CARD16 width, CARD16 height, unused CARD32 mmWidth, unused CARD32 mmHeight) {
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:563:    RRScreenSizeNotify(pScreen);
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:586:    if (!RRScreenInit(pScreen))
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:592:    pScrPriv->rrScreenSetSize = lorieRRScreenSetSize;
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:594:    RRScreenSetSizeRange(pScreen, 1, 1, 32767, 32767);
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:693:        RRScreenSizeSet(pScreen, mode->mode.width, mode->mode.height, mmWidth, mmHeight);

@@ -1,1 +1,0 @@
-/root/projeto/termux-x11/app/src/main/cpp/patches/libepoxy.patch:157:-    # required to be present as a public symbol by the Linux OpenGL

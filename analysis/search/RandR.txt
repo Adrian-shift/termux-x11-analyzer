@@ -1,2 +1,0 @@
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:580:static Bool lorieRandRInit(ScreenPtr pScreen) {
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:654:          || !lorieRandRInit(pScreen)

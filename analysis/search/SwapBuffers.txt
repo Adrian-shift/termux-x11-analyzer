@@ -1,9 +1,0 @@
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1014:static GLboolean drawableSwapBuffers(unused ClientPtr client, unused __GLXdrawable * drawable) { return TRUE; }
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1028:    private->swapBuffers = drawableSwapBuffers;
-/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:189:     * On some devices, there is no way to make EGL/GLES2 render a frame without calling eglSwapBuffers;
-/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:191:     * The only way to force EGL to render a frame and flush the command queue is by invoking eglSwapBuffers.
-/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:192:     * But eglSwapBuffers will not return until Android actually displays the frame.
-/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:195:     * Therefore, we set eglSwapInterval(dpy, 1), so that eglSwapBuffers does not block until the frame is displayed.
-/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:516:        eglSwapBuffers(egl_display, *esfc);
-/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:742:    if (eglSwapBuffers(egl_display, sfc) != EGL_TRUE)
-/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:808:                eglSwapBuffers(egl_display, sfc);

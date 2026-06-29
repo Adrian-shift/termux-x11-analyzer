@@ -1,8 +1,0 @@
-/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:210:    JavaVM* vm = cookie;
-/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:297:    JavaVM* vm;
-/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:302:    (*env)->GetJavaVM(env, &vm);
-/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:109:    JavaVM* vm;
-/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:127:    (*env)->GetJavaVM(env, &vm);
-/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:379:JNIEXPORT jint JNI_OnLoad(JavaVM *vm, __unused void *reserved) {
-/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:75:    JavaVM* vm = NULL;
-/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:200:    (*env)->GetJavaVM(env, &vm);

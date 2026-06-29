@@ -1,2 +1,0 @@
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:456:static Bool lorieCreateScreenResources(ScreenPtr pScreen) {
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:650:          || !(pScreen->CreateScreenResources = lorieCreateScreenResources) // Simply replace unneeded function

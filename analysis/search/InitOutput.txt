@@ -1,2 +1,0 @@
-/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:279:        "lorie/InitOutput.c"
-/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:701:void InitOutput(ScreenInfo * screen_info, int argc, char **argv) {
