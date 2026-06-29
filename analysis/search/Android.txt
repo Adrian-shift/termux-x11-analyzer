@@ -1,0 +1,48 @@
+/root/projeto/termux-x11/gradle.properties:2:android.useAndroidX=true
+/root/projeto/termux-x11/termux-x11:3:  echo "Headless system detected. Termux:X11 requires standard Android to work,"
+/root/projeto/termux-x11/termux-x11:10:  echo "Termux:X11 requires at least Android 8 or newer."
+/root/projeto/termux-x11/termux-x11:11:  echo "Please upgrade your Android device."
+/root/projeto/termux-x11/README.md:9:Termux:X11 is a fully fledged X server. It is built with Android NDK and optimized to be used with Termux.
+/root/projeto/termux-x11/README.md:28:Termux:X11 requires Android 8 or later. It consists of an Android app and a companion termux package, and you must install both.
+/root/projeto/termux-x11/README.md:30:The Android app is available via the [nightly release tag](https://github.com/termux/termux-x11/releases/tag/nightly) of this repository. Download and install the `app-$ARCHITECTURE-debug.apk` matching your device's CPU architecture. (You can choose `app-universal-debug.apk` if you are not sure which architecture to pick, and it'll use a few extra MB of storage.) 
+/root/projeto/termux-x11/README.md:105:### Closing Android activity (running in foreground, not X server)
+/root/projeto/termux-x11/README.md:120:In Android 13 post notifications was restricted so you should explicitly let Termux:X11 show you notifications.
+/root/projeto/termux-x11/termux-x11-preference:3:  echo "Headless system detected. Termux:X11 requires standard Android to work,"
+/root/projeto/termux-x11/termux-x11-preference:10:  echo "Termux:X11 requires at least Android 8 or newer."
+/root/projeto/termux-x11/termux-x11-preference:11:  echo "Please upgrade your Android device."
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:66:    <string name="lorie_pref_pointerCapture_summary">Intercept all hardware pointer events. Pointer is back to Android after pressing Escape key.</string>
+/root/projeto/termux-x11/app/src/main/res/layout/preference.xml:3:  ~ Copyright (C) 2015 The Android Open Source Project
+/root/projeto/termux-x11/app/src/main/res/layout/preference.xml:18:<!-- Based on Android Support library code, only added Divider view and onClick action here -->
+/root/projeto/termux-x11/app/src/main/res/anim/slide_in_right.xml:5:** Copyright 2007, The Android Open Source Project
+/root/projeto/termux-x11/app/src/main/res/anim/slide_out_right.xml:5:** Copyright 2007, The Android Open Source Project
+/root/projeto/termux-x11/app/src/main/res/anim/slide_in_left.xml:5:** Copyright 2007, The Android Open Source Project
+/root/projeto/termux-x11/app/src/main/res/anim/slide_out_left.xml:5:** Copyright 2007, The Android Open Source Project
+/root/projeto/termux-x11/app/src/main/res/interpolator/launch_task_micro_ydelta.xml:4:** Copyright 2014, The Android Open Source Project
+/root/projeto/termux-x11/app/src/main/res/interpolator/launch_task_micro_alpha.xml:4:** Copyright 2014, The Android Open Source Project
+/root/projeto/termux-x11/app/src/main/cpp/patches/pixman.patch:6: #elif defined(__ANDROID__) || defined(ANDROID) /* Android */
+/root/projeto/termux-x11/app/src/main/cpp/patches/pixman.patch:14:-    AndroidCpuFamily cpu_family;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:192:     * But eglSwapBuffers will not return until Android actually displays the frame.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/README.md:3:System V shared memory (shmget, shmat, shmdt and shmctl) emulation on Android using ashmem for use in [Termux](https://termux.com/).
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/README.md:11:The project can be developed on Android devices using Termux. Clone the repo and run `make` in the `tests/` folder after editing the library or test cases.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/KeyInterceptor.java:47:                    .setMessage("Android requires WRITE_SECURE_SETTINGS permission to start accessibility service automatically.\n" +
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/KeyInterceptor.java:94:                // In the case if service info is changed Android current dragging processes
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:418:            // isExternal is a hidden method that is not accessible through the SDK_INT before Android Q
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:763:     * It is a copy of {@link android.view.KeyEvent#isMediaSessionKey} to be used on Android 30 and below.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStub.java:9: * represents low level functions without relationships with Android system. Consumers can use
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStub.java:10: * {@link InputEventSender} to avoid conversions between Android classes and JNI types. The
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStub.java:12: * be called from Android UI thread.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStub.java:36:     * Sends a string literal. This function is useful to handle outputs from Android input
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:821:        // Android does not send PrimaryClipChanged event to the window which posted event
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:882:        // keyboard on Android TV (see https://github.com/termux/termux-app/issues/221).
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TapGestureDetector.java:19: * Android gesture-detectors only detect taps/long-presses made with one finger.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:105:            // to do this in an Android UI (meaning a UI comprised of UI elements which conform to the
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:112:            // Android UI element.  Our approach to this problem is to make double-tap detection
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:115:            // problem, getScaledDoubleTapSlop() gives a value which is optimized for an Android based
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputEventSender.java:23: * A set of functions to send users' activities, which are represented by Android classes, to
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputEventSender.java:152:            // Sometimes Android does not send ACTION_POINTER_UP/ACTION_UP so some pointers are "stuck" in pressed state.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputEventSender.java:251:        // Ignoring Android's autorepeat.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:441:                            .setMessage("Android requires WRITE_SECURE_SETTINGS permission to start accessibility service automatically.\n" +
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:564:                                            "Android requires WRITE_SECURE_SETTINGS permission to change `enableAccessibilityServiceAutomatically` setting.\n" +
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/CmdEntryPoint.java:127:    // In some cases Android Activity part can not connect opened port.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/CmdEntryPoint.java:199:            // It is critical only when it is not running in Android application process
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysView.java:43: * A {@link View} showing extra keys (such as Escape, Ctrl, Alt) not normally available on an Android soft

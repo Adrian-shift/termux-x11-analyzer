@@ -1,0 +1,14 @@
+/root/projeto/termux-x11/app/src/main/cpp/patches/dix-config.h.in:114:#define DRI3 1
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:257:    ErrorF("-disable-dri3          disabling DRI3 support (to let lavapipe work)\n");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:933:    check(num_fds > 1, "DRI3: More than 1 fd");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:935:          modifier != DRM_FORMAT_MOD_INVALID && modifier != DRM_FORMAT_MOD_LINEAR, "DRI3: Modifier is not RAW_MMAPPABLE_FD or AHARDWAREBUFFER_SOCKET_FD");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:938:    check(!pixmap, "DRI3: failed to create pixmap");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:941:    check(!priv, "DRI3: failed to obtain pixmap private");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:946:        check(!(priv->buffer = LorieBuffer_wrapFileDescriptor(width, strides[0]/4, height, AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM, fds[0], offsets[0])), "DRI3: LorieBuffer_wrapAHardwareBuffer failed.");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:958:        check(fstat(fds[0], &info) != 0, "DRI3: fstat failed: %s", strerror(errno));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:959:        check(!S_ISSOCK(info.st_mode), "DRI3: modifier is AHARDWAREBUFFER_SOCKET_FD but fd is not a socket");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:961:        check(write(fds[0], &buf, 1) != 1, "DRI3: AHARDWAREBUFFER_SOCKET_FD: failed to write to socket: %s", strerror(errno));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:963:              "DRI3: AHARDWAREBUFFER_SOCKET_FD: failed to obtain AHardwareBuffer from socket: %d", r);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:964:        check(!buffer, "DRI3: AHARDWAREBUFFER_SOCKET_FD: did not receive AHardwareSocket from buffer");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:969:            "DRI3: AHARDWAREBUFFER_SOCKET_FD: wrong format of AHardwareBuffer. Must be one of: AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM, AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM (stands for 5).");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:970:        check(!(priv->buffer = LorieBuffer_wrapAHardwareBuffer(buffer)), "DRI3: LorieBuffer_wrapAHardwareBuffer failed.");

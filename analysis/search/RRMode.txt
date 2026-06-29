@@ -1,0 +1,7 @@
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:296:static RRModePtr lorieCvt(int width, int height, int framerate) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:299:    xRRModeInfo modeinfo = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:300:    RRModePtr mode;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:317:    mode = RRModeGet(&modeinfo, name);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:570:static Bool lorieRRCrtcSet(unused ScreenPtr pScreen, RRCrtcPtr crtc, RRModePtr mode, int x, int y,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:584:    RRModePtr mode;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:688:        RRModePtr mode = lorieCvt(width, height, framerate);

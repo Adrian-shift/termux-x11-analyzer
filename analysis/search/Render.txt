@@ -1,0 +1,62 @@
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/TermuxX11ExtraKeys.java:189:            mActivity.getLorieView().adjustRendererZoom(25);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/TermuxX11ExtraKeys.java:191:            mActivity.getLorieView().adjustRendererZoom(-25);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/TermuxX11ExtraKeys.java:193:            mActivity.getLorieView().resetRendererZoom();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:687:    private static void setRendererViewport(int viewportLeft, int viewportTop, int viewportWidth, int viewportHeight,
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:918:    @FastNative private static native void setRendererZoom(int percent);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:920:    public void adjustRendererZoom(int delta) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:922:        setRendererZoom(rendererZoom);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:925:    public void resetRendererZoom() {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:927:        setRendererZoom(rendererZoom);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:81:    private final RenderData mRenderData;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:173:    private TouchInputHandler(MainActivity activity, RenderData renderData,
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:178:        mRenderData = renderData != null ? renderData :new RenderData();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:209:        mTouchpadHandler = isTouchpad ? null : new TouchInputHandler(activity, mRenderData, injector, true);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:332:                mInjector.sendTouchEvent(event, mRenderData);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:379:        mRenderData.scale.set(matrixValues[Matrix.MSCALE_X], matrixValues[Matrix.MSCALE_Y]);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:380:        mRenderData.screenWidth = screenWidth;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:381:        mRenderData.screenHeight = screenHeight;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:382:        mRenderData.setInputTransform(inputTransform);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:395:            mInputStrategy = new InputStrategyInterface.SimulatedTouchInputStrategy(mRenderData, mInjector, mActivity);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:557:            PointF cursorPos = mRenderData.getCursorPosition();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:559:            cursorPos.set(MathUtils.clamp(cursorPos.x, 0, mRenderData.screenWidth), MathUtils.clamp(cursorPos.y, 0, mRenderData.screenHeight));
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:560:            if (mRenderData.setCursorPosition(cursorPos.x, cursorPos.y))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:568:            mRenderData.mapScreenPoint(screenX, screenY, mappedPoint);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:569:            if (mRenderData.setCursorPosition(mappedPoint[0], mappedPoint[1]))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:655:                    distanceX *= mRenderData.scale.x;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:656:                    distanceY *= mRenderData.scale.y;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:755:            mRenderData.mapScreenPoint(screenX, screenY, mappedPoint);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:757:            return mappedPoint[0] < -EPSILON || mappedPoint[0] > mRenderData.screenWidth + EPSILON ||
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:758:                    mappedPoint[1] < -EPSILON || mappedPoint[1] > mRenderData.screenHeight + EPSILON;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:872:                mRenderData.mapScreenPoint(e.getX(), e.getY(), mappedPoint);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:873:                if (mRenderData.setCursorPosition(mappedPoint[0], mappedPoint[1]))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:967:            mRenderData.mapScreenPoint(newX, newY, mappedPoint);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1010:        private final Runnable mouseDownRunnable = () -> mInjector.sendMouseEvent(mRenderData.getCursorPosition(), InputStub.BUTTON_LEFT, true, false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1031:                    mInjector.sendMouseEvent(mRenderData.getCursorPosition(), button[1], mouseButtonDown(button[0]), false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1061:                    mRenderData.mapScreenPoint(e.getX(), e.getY(), mappedPoint);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1062:                    if (mRenderData.setCursorPosition(mappedPoint[0], mappedPoint[1]))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1076:                        mInjector.sendMouseEvent(mRenderData.getCursorPosition(), InputStub.BUTTON_LEFT, true, false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1086:                        mInjector.sendMouseEvent(mRenderData.getCursorPosition(), InputStub.BUTTON_LEFT, false, false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1089:                        mInjector.sendMouseEvent(mRenderData.getCursorPosition(), InputStub.BUTTON_LEFT, false, false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1098:                        mRenderData.mapScreenPoint(e.getX(), e.getY(), mappedPoint);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1099:                        if (mRenderData.setCursorPosition(mappedPoint[0], mappedPoint[1]))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1128:            mInjector.sendMouseEvent(mRenderData.getCursorPosition(), InputStub.BUTTON_LEFT, true, false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:1129:            mInjector.sendMouseEvent(mRenderData.getCursorPosition(), InputStub.BUTTON_LEFT, false, false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/RenderData.java:13:public class RenderData {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:66:        private final RenderData mRenderData;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:95:                RenderData renderData, InputEventSender injector, Context context) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:98:            mRenderData = renderData;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:128:            PointF currentTapPoint = mRenderData.getCursorPosition();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:182:            float[] currentValues = {currentX * mRenderData.scale.x, currentY * mRenderData.scale.y};
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputStrategyInterface.java:183:            float[] previousValues = {mLastTapPoint.x * mRenderData.scale.x, mLastTapPoint.y * mRenderData.scale.y};
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/InputEventSender.java:132:    public void sendTouchEvent(MotionEvent event, RenderData renderData) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:131:static jmethodID setRendererViewportMethod = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:162:static void reportRendererViewport(int dstX, int dstY, int dstW, int dstH, float left, float top, float width, float height) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:164:    if (!env || !lorieViewClass || !setRendererViewportMethod)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:173:    (*env)->CallStaticVoidMethod(env, lorieViewClass, setRendererViewportMethod, dstX, dstY, dstW, dstH, left, top, width, height);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:221:    pthread_setname_np(pthread_self(), "LorieRendererThread");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:305:    setRendererViewportMethod = (*env)->GetStaticMethodID(env, lorieViewClass, "setRendererViewport", "(IIIIFFFF)V");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:705:    reportRendererViewport(renderViewportX, renderViewportY, renderViewportW, renderViewportH,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:385:            {"setRendererZoom", "(I)V", (void *)&rendererSetZoom},
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:441:        // Renderer thread will check the `drawRequested` flag right before going to sleep.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:164:     * Renderer and X server are separated into 2 different processes.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:173:     * Renderer thread sleeps when it is idle so we must explicitly wake it up.

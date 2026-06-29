@@ -1,0 +1,4 @@
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:12:#include <android/native_window_jni.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:19:#include <android/native_window_jni.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:52:        E(EGL_BAD_NATIVE_WINDOW, "Invalid native window");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:4:#include <android/native_window_jni.h>

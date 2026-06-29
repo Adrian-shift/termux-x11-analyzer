@@ -1,0 +1,7 @@
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:586:    if (!RRScreenInit(pScreen))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:630:static Bool lorieScreenInit(ScreenPtr pScreen, unused int argc, unused char **argv) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:649:          || !fbScreenInit(pScreen, NULL, pvfb->root.width, pvfb->root.height, monitorResolution, monitorResolution, 0, 32)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:666:    miSyncShmScreenInit(pScreen);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:669:}                               /* end lorieScreenInit */
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:725:    if (-1 == AddScreen(lorieScreenInit, argc, argv)) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1067:    __glXScreenInit(screen, pScreen);

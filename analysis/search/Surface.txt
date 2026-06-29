@@ -1,0 +1,28 @@
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/CmdEntryPoint.java:22:import android.view.Surface;
+/root/projeto/termux-x11/app/src/main/cpp/patches/libepoxy.patch:112:+                                   "GLintptr", "GLbitfield", "GLvdpauSurfaceNV", "GLsizei", "GLuint64"):
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:383:            {"surfaceChanged", "(Landroid/view/Surface;)V", (void *)&rendererSetWindow},
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:117:static EGLSurface defaultSfc = EGL_NO_SURFACE, sfc = EGL_NO_SURFACE;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:269:    sfc = defaultSfc = eglCreateWindowSurface(egl_display, cfg, win, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:403:        EGLSurface checksfc = eglCreatePbufferSurface(egl_display, checkcfg, pbufferAttributes);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:424:        eglDestroySurface(egl_display, checksfc);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:482:    ANativeWindow* newWin = jsfc ? ANativeWindow_fromSurface(env, jsfc) : NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:502:    // We should wait until renderer destroys EGLSurface before SurfaceCallback::surfaceDestroyed finishes
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:513:static inline __always_inline void releaseWinAndSurface(ANativeWindow** anw, EGLSurface *esfc) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:519:        if (eglDestroySurface(egl_display, *esfc) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:520:            return vprintEglError("eglDestoySurface failed", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:564:    releaseWinAndSurface(&win, &sfc);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:568:        releaseWinAndSurface(&pendingWin, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:583:    sfc = eglCreateWindowSurface(egl_display, cfg, win, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:585:        return vprintEglError("eglCreateWindowSurface failed", __LINE__);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:30:import android.view.Surface;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:31:import android.view.SurfaceHolder;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:32:import android.view.SurfaceView;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:336:public class LorieView extends SurfaceView implements InputStub {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:567:    private final SurfaceHolder.Callback mSurfaceCallback = new SurfaceHolder.Callback() {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:568:        @Override public void surfaceCreated(@NonNull SurfaceHolder holder) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:572:        @Override public void surfaceChanged(@NonNull SurfaceHolder holder, int f, int width, int height) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:573:            LorieView.this.surfaceChanged(holder.getSurface());
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:577:            Log.d("SurfaceChangedListener", "Surface was changed: " + width + "x" + height);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:581:        @Override public void surfaceDestroyed(@NonNull SurfaceHolder holder) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:593:        getHolder().addCallback(mSurfaceCallback);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:908:    @FastNative private native void surfaceChanged(Surface surface);

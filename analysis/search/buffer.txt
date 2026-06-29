@@ -1,0 +1,562 @@
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:198:                lorieParent.requestUnbufferedDispatch(e);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:119:	} ancillary_data_buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:127:		.msg_control = &ancillary_data_buffer,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:148:	} ancillary_data_buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:156:		.msg_control = &ancillary_data_buffer,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:197:	char name_buffer[ASHMEM_NAME_LEN] = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:198:	strncpy(name_buffer, name, sizeof(name_buffer));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:199:	name_buffer[sizeof(name_buffer)-1] = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:201:	int ret = ioctl(fd, ASHMEM_SET_NAME, name_buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:422:		char path_buffer[256];
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:423:		char num_buffer[64];
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:425:			int path_length = readlink(symlink_path, path_buffer, sizeof(path_buffer) - 1);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:427:				path_buffer[path_length] = '\0';
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:428:				int shmid = atoi(path_buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:451:				sprintf(num_buffer, "%d", shmid);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/shmem.c:453:			if (symlink(num_buffer, symlink_path) == 0) break;
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:283:        "lorie/buffer.c"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:45:        E(EGL_BAD_CONFIG, "Invalid EGL frame buffer configuration");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:82:            E(GL_INVALID_FRAMEBUFFER_OPERATION);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:120:static volatile struct xorg_list addedBuffers, buffers, removedBuffers;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:138:static pthread_spinlock_t bufferLock;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:223:    xorg_list_init(&addedBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:224:    xorg_list_init(&buffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:225:    xorg_list_init(&removedBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:247:    // We can not use pbuffer-based surfaces because it will require searching for configs supporting it
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:248:    // and I am not sure all devices have configs supporting both pbuffers and regular surfaces simultaneously
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:312:    pthread_spin_init(&bufferLock, false);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:324:    EGLClientBuffer clientBuffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:327:    AHardwareBuffer *new = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:329:    AHardwareBuffer_Desc d0 = {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:333:            .usage = AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE | AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN | AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:334:            .format = AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:349:    status = AHardwareBuffer_allocate(&d0, &new);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:351:        loge("Failed to allocate native buffer (%p, error %d)", new, status);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:358:    if (AHardwareBuffer_lock(new, AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN | AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN, -1, NULL, (void **) &pixels) == 0) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:360:        AHardwareBuffer_unlock(new, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:362:        loge("Failed to lock native buffer (%p, error %d)", new, status);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:365:        AHardwareBuffer_release(new);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:369:    clientBuffer = eglGetNativeClientBufferANDROID(new);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:370:    if (!clientBuffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:372:        AHardwareBuffer_release(new);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:373:        return vprintEglError("Failed to obtain EGLClientBuffer from AHardwareBuffer, forcing legacy drawing", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:376:    if (!(img = eglCreateImageKHR(egl_display, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, clientBuffer, imageAttributes))) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:377:        loge("Failed to obtain EGLImageKHR from EGLClientBuffer");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:380:        AHardwareBuffer_release(new);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:388:        configAttribs[1] = EGL_PBUFFER_BIT;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:398:        const EGLint pbufferAttributes[] = {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:403:        EGLSurface checksfc = eglCreatePbufferSurface(egl_display, checkcfg, pbufferAttributes);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:412:        glGenFramebuffers(1, &fbo); checkGlError();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:413:        glBindFramebuffer(GL_FRAMEBUFFER, fbo); checkGlError();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:414:        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0); checkGlError();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:425:        AHardwareBuffer_release(new);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:441:void rendererAddBuffer(LorieBuffer* buf) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:442:    pthread_spin_lock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:443:    LorieBuffer_addToList(buf, &addedBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:445:    pthread_spin_unlock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:448:void rendererRemoveBuffer(uint64_t id) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:449:    pthread_spin_lock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:450:    LorieBuffer* buf = LorieBufferList_findById(&addedBuffers, id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:452:        // Buffer was not attached to GL yet, it is safe to release it now.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:453:        LorieBuffer_release(buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:455:        buf = LorieBufferList_findById(&buffers, id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:457:            // The buffer is attached to GL so we should release it from renderer thread.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:458:            LorieBuffer_removeFromList(buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:459:            LorieBuffer_addToList(buf, &removedBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:462:    pthread_spin_unlock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:465:void rendererRemoveAllBuffers(void) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:466:    LorieBuffer *buf = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:468:    pthread_spin_lock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:469:    while ((buf = LorieBufferList_first(&addedBuffers))) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:470:        // These buffers are not yet attached to GL, it is safe to release them
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:471:        LorieBuffer_release(buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:473:    while ((buf = LorieBufferList_first(&buffers))) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:474:        // These buffers are attached to GL, we must release them from renderer thread.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:475:        LorieBuffer_removeFromList(buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:476:        LorieBuffer_addToList(buf, &removedBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:478:    pthread_spin_unlock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:504:    // `freeAllBuffers: 1 buffers were freed while being dequeued!`
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:506:    // `query: BufferQueue has been abandoned`
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:515:        // Requeue the dequeued buffer, causes flickering during window reconfiguring
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:516:        eglSwapBuffers(egl_display, *esfc);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:606:void rendererRedrawLocked(bool* waitingForBuffers) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:608:    LorieBuffer_Desc *desc = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:610:    // The buffer will not be released until this function ends, but main thread can modify buffer list
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:611:    pthread_spin_lock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:612:    LorieBuffer *buffer = LorieBufferList_findById(&buffers, state->rootWindowTextureID);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:613:    // Probably X server requested us to draw removed buffer and immediately requested to remove it. Let's display it one last time.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:614:    if (!buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:615:        buffer = LorieBufferList_findById(&removedBuffers, state->rootWindowTextureID);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:616:    if (!buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:617:        *waitingForBuffers = true;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:618:    pthread_spin_unlock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:619:    if (!buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:620:        log("Buffer %llu not found", state->rootWindowTextureID);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:624:    desc = LorieBuffer_description(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:630:        log("Buffer %llu is not of expected size, expecting %dx%d or %dx%d, got %dx%d",
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:662:    glClear(GL_COLOR_BUFFER_BIT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:712:    LorieBuffer_bindTexture(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:713:    if (desc->type == LORIEBUFFER_FD)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:719:               LorieBuffer_isRgba(buffer));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:742:    if (eglSwapBuffers(egl_display, sfc) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:743:        printEglError("Failed to swap buffers", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:745:    // Perform a little drawing operation to make sure the next buffer is ready on the next invocation of drawing
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:749:    glClear(GL_COLOR_BUFFER_BIT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:758:static inline __always_inline bool rendererShouldWait(bool *waitingForBuffers) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:759:    static uint64_t lastRequestedBufferId = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:760:    bool buffersChanged;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:761:    pthread_spin_lock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:762:    buffersChanged = !xorg_list_is_empty(&addedBuffers) || !xorg_list_is_empty(&removedBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:763:    pthread_spin_unlock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:764:    if (stateChanged || windowChanged || buffersChanged)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:769:        if (lastRequestedBufferId != state->rootWindowTextureID)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:770:            *waitingForBuffers = false;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:771:        lastRequestedBufferId = state->rootWindowTextureID;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:774:    if (!state || !state->surfaceAvailable || state->waitForNextFrame || *waitingForBuffers)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:787:    LorieBuffer* buf;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:788:    bool waitingForBuffers = false;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:790:        while (rendererShouldWait(&waitingForBuffers))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:801:            waitingForBuffers = false;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:807:                glClear(GL_COLOR_BUFFER_BIT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:808:                eglSwapBuffers(egl_display, sfc);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:820:        // Attach all pending buffers to GL.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:821:        pthread_spin_lock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:822:        while((buf = LorieBufferList_first(&addedBuffers))) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:823:            LorieBuffer_attachToGL(buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:824:            LorieBuffer_addToList(buf, &buffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:825:            waitingForBuffers = false;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:827:        pthread_spin_unlock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:833:            rendererRedrawLocked(&waitingForBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:835:        pthread_spin_lock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:836:        // Remove all buffers which were attached to GL.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:837:        while((buf = LorieBufferList_first(&removedBuffers)))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:838:            LorieBuffer_release(buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:839:        pthread_spin_unlock(&bufferLock);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:3:#include <android/hardware_buffer.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:16:#include "buffer.h"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:35:void lorieRegisterBuffer(LorieBuffer* buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:36:void lorieUnregisterBuffer(LorieBuffer* buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:46:__unused void rendererAddBuffer(LorieBuffer* buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:47:__unused void rendererRemoveBuffer(uint64_t id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:48:__unused void rendererRemoveAllBuffers(void);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:95:    EVENT_ADD_BUFFER,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:96:    EVENT_REMOVE_BUFFER,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:122:    } removeBuffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:189:     * On some devices, there is no way to make EGL/GLES2 render a frame without calling eglSwapBuffers;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:191:     * The only way to force EGL to render a frame and flush the command queue is by invoking eglSwapBuffers.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:192:     * But eglSwapBuffers will not return until Android actually displays the frame.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:195:     * Therefore, we set eglSwapInterval(dpy, 1), so that eglSwapBuffers does not block until the frame is displayed.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:51:#define CREATE_PIXMAP_USAGE_LORIEBUFFER_BACKED 5
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:99:    LorieBuffer *buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:106:#define LORIE_BUFFER_FROM_PIXMAP(pixmap) (pixmap ? ((LoriePixmapPriv*) exaGetPixmapDriverPrivate(pixmap))->buffer : NULL)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:115:    if (-1 == (lorieScreen.stateFd = LorieBuffer_createRegion("xserver", sizeof(*lorieScreen.state)))) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:139:    lorieRegisterBuffer(LORIE_BUFFER_FROM_PIXMAP(pScreenPtr->devPrivate));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:212:        const LorieBuffer_Desc *d = LorieBuffer_description(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:255:    ErrorF("-legacy-drawing        use legacy drawing, without using AHardwareBuffers\n");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:418:    if (nonEmpty && priv->buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:419:        // We should unlock and lock buffer in order to update texture content on some devices
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:420:        // In most cases AHardwareBuffer uses DMA memory which is shared between CPU and GPU
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:422:        // Also according to AHardwareBuffer docs simultaneous reading in rendering thread and
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:425:            LorieBuffer_unlock(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:426:            status = LorieBuffer_lock(priv->buffer, &priv->locked);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:436:        pvfb->state->rootWindowTextureID = LorieBuffer_description(priv->buffer)->id;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:457:    pScreen->devPrivate = pScreen->CreatePixmap(pScreen, pScreen->width, pScreen->height, pScreen->rootDepth, CREATE_PIXMAP_USAGE_LORIEBUFFER_BACKED);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:466:    lorieRegisterBuffer(LORIE_BUFFER_FROM_PIXMAP(pScreenPtr->devPrivate));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:486:        if (old && old->buffer && old->locked) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:487:            LorieBuffer_unlock(old->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:491:        if (new && new->buffer && !new->locked) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:492:            LorieBuffer_lock(new->buffer, &new->locked);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:532:    newPixmap = pScreen->CreatePixmap(pScreen, width, height, pScreen->rootDepth, CREATE_PIXMAP_USAGE_LORIEBUFFER_BACKED);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:556:    lorieRegisterBuffer(LORIE_BUFFER_FROM_PIXMAP(pScreenPtr->devPrivate));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:781:    if (!priv || !priv->buffer || priv->mem || pvfb->root.width != pixmap->drawable.width || pvfb->root.width != pixmap->drawable.height)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:784:    const LorieBuffer_Desc *desc = LorieBuffer_description(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:786:    if (desc->type == LORIEBUFFER_FD && priv->imported && !(forceFlip && strcmp(forceFlip, "1") == 0))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:789:    if (desc->type == LORIEBUFFER_REGULAR) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:790:        // Regular buffers can not be shared to activity, we must explicitly convert LorieBuffer to FD or AHardwareBuffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:791:        int8_t type = pvfb->root.legacyDrawing ? LORIEBUFFER_FD : LORIEBUFFER_AHARDWAREBUFFER;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:792:        LorieBuffer_convert(priv->buffer, type, AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:793:        if (desc->type != LORIEBUFFER_REGULAR) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:794:            // LorieBuffer_convert does not report status but it does not let the type change in the case of error.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:796:            LorieBuffer_lock(priv->buffer, &priv->locked);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:800:    if (desc->type != LORIEBUFFER_FD && desc->type != LORIEBUFFER_AHARDWAREBUFFER)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:803:    lorieRegisterBuffer(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:850:    uint8_t type = usage_hint != CREATE_PIXMAP_USAGE_LORIEBUFFER_BACKED ? LORIEBUFFER_REGULAR : pvfb->root.legacyDrawing ? LORIEBUFFER_FD : LORIEBUFFER_AHARDWAREBUFFER;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:851:    priv->buffer = LorieBuffer_allocate(width, height, AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM, type);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:852:    *new_fb_pitch = LorieBuffer_description(priv->buffer)->stride * 4;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:854:    LorieBuffer_lock(priv->buffer, &priv->locked);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:855:    if (!priv->buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:865:    if (priv->buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:867:            LorieBuffer_unlock(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:868:        lorieUnregisterBuffer(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:869:        LorieBuffer_release(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:887:        int err = LorieBuffer_lock(priv->buffer, &priv->locked);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:889:            dprintf(2, "Failed to lock buffer, err %d\n", err);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:906:        LorieBuffer_unlock(priv->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:926:    const CARD64 AHARDWAREBUFFER_SOCKET_FD = 1255;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:927:    const CARD64 AHARDWAREBUFFER_FLIPPED_SOCKET_FD = 1256;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:929:    AHardwareBuffer_Desc desc = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:934:    check(modifier != RAW_MMAPPABLE_FD && modifier != AHARDWAREBUFFER_SOCKET_FD && modifier != AHARDWAREBUFFER_FLIPPED_SOCKET_FD &&
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:935:          modifier != DRM_FORMAT_MOD_INVALID && modifier != DRM_FORMAT_MOD_LINEAR, "DRI3: Modifier is not RAW_MMAPPABLE_FD or AHARDWAREBUFFER_SOCKET_FD");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:946:        check(!(priv->buffer = LorieBuffer_wrapFileDescriptor(width, strides[0]/4, height, AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM, fds[0], offsets[0])), "DRI3: LorieBuffer_wrapAHardwareBuffer failed.");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:951:    if (modifier == AHARDWAREBUFFER_SOCKET_FD || modifier == AHARDWAREBUFFER_FLIPPED_SOCKET_FD) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:952:        AHardwareBuffer* buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:957:        priv->flipped = modifier == AHARDWAREBUFFER_FLIPPED_SOCKET_FD;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:959:        check(!S_ISSOCK(info.st_mode), "DRI3: modifier is AHARDWAREBUFFER_SOCKET_FD but fd is not a socket");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:960:        // Sending signal to other end of socket to send buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:961:        check(write(fds[0], &buf, 1) != 1, "DRI3: AHARDWAREBUFFER_SOCKET_FD: failed to write to socket: %s", strerror(errno));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:962:        check((r = AHardwareBuffer_recvHandleFromUnixSocket(fds[0], &buffer)) != 0,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:963:              "DRI3: AHARDWAREBUFFER_SOCKET_FD: failed to obtain AHardwareBuffer from socket: %d", r);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:964:        check(!buffer, "DRI3: AHARDWAREBUFFER_SOCKET_FD: did not receive AHardwareSocket from buffer");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:965:        AHardwareBuffer_describe(buffer, &desc);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:966:        check(desc.format != AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:967:            && desc.format != AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:968:            && desc.format != AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:969:            "DRI3: AHARDWAREBUFFER_SOCKET_FD: wrong format of AHardwareBuffer. Must be one of: AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM, AHARDWAREBUFFER_FORMAT_R8G8B8A8_UNORM, AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM (stands for 5).");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:970:        check(!(priv->buffer = LorieBuffer_wrapAHardwareBuffer(buffer)), "DRI3: LorieBuffer_wrapAHardwareBuffer failed.");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1014:static GLboolean drawableSwapBuffers(unused ClientPtr client, unused __GLXdrawable * drawable) { return TRUE; }
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1015:static void drawableCopySubBuffer(unused __GLXdrawable * basePrivate, unused int x, unused int y, unused int w, unused int h) {}
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1028:    private->swapBuffers = drawableSwapBuffers;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1029:    private->copySubBuffer = drawableCopySubBuffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1056:    __glXEnableExtension(screen->glx_enable_bits, "GLX_MESA_copy_sub_buffer");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:1063:    __glXEnableExtension(screen->glx_enable_bits, "GLX_EXT_framebuffer_sRGB");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/fbconfigs.h:12: *          m->doubleBufferMode, m->stereoMode,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/fbconfigs.h:17: *          m->depthBits, m->stencilBits, m->numAuxBuffers, m->level,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/fbconfigs.h:21: *          m->sampleBuffers, m->samples, m->drawableType, m->renderType, m->fbconfigID,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/fbconfigs.h:22: *          m->maxPbufferWidth, m->maxPbufferHeight, m->maxPbufferPixels, m->optimalPbufferWidth, m->optimalPbufferHeight,
+/root/projeto/termux-x11/app/src/main/cpp/recipes/md.cmake:20:    uint8_t buffer[SHA1_BLOCK_LENGTH];
+/root/projeto/termux-x11/app/src/main/cpp/recipes/md.cmake:69:SHA1Transform(uint32_t state[5], const uint8_t buffer[SHA1_BLOCK_LENGTH])
+/root/projeto/termux-x11/app/src/main/cpp/recipes/md.cmake:75:	(void)memcpy(block, buffer, SHA1_BLOCK_LENGTH);
+/root/projeto/termux-x11/app/src/main/cpp/recipes/md.cmake:146:		(void)memcpy(&context->buffer[j], data, (i = 64-j));
+/root/projeto/termux-x11/app/src/main/cpp/recipes/md.cmake:147:		SHA1Transform(context->state, context->buffer);
+/root/projeto/termux-x11/app/src/main/cpp/recipes/md.cmake:154:	(void)memcpy(&context->buffer[j], &data[i], len - i);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:41:struct xorg_list registeredBuffers;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:206:    xorg_list_init(&registeredBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:272:        LorieBuffer* buf;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:277:        while ((buf = LorieBufferList_first(&registeredBuffers)))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:278:            LorieBuffer_removeFromList(buf);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:452:void lorieRegisterBuffer(LorieBuffer* buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:453:    unsigned long id = LorieBuffer_description(buffer)->id;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:454:    if (conn_fd == -1 || LorieBufferList_findById(&registeredBuffers, id))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:457:    if (conn_fd != -1 && buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:458:        lorieEvent e = { .type = EVENT_ADD_BUFFER };
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:460:        LorieBuffer_sendHandleToUnixSocket(buffer, conn_fd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:461:        LorieBuffer_addToList(buffer, &registeredBuffers);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:462:        const LorieBuffer_Desc* desc = LorieBuffer_description(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:463:        log(INFO, "Sent shared buffer width %d stride %d height %d format %d type %d id %llu", desc->width, desc->stride, desc->height, desc->format, desc->type, desc->id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:467:void lorieUnregisterBuffer(LorieBuffer* buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:469:    if (!buffer || (!LorieBufferList_findById(&registeredBuffers, (id = LorieBuffer_description(buffer)->id))))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:472:    if (conn_fd != -1 && buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:473:        lorieEvent e = { .removeBuffer = { .t = EVENT_REMOVE_BUFFER, .id = id } };
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:475:        LorieBuffer_removeFromList(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:499:    char buffer[4096];
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:501:    while((len = read((int) (int64_t) arg, buffer, 4096)) >=0)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:502:        write(2, buffer, len);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:534:    uint8_t buffer[512] = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:565:        if ((count = read(client, buffer, sizeof(buffer))) > 0) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:566:            if (!memcmp(buffer, MAGIC, min(count, sizeof(MAGIC)))) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:23:#include "buffer.h"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:25:struct LorieBuffer {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:27:    LorieBuffer_Desc desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:32:    // file descriptor of shared memory fragment for shared memory backed buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:71:int LorieBuffer_createRegion(char const* name, size_t size) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:86:    char name_buffer[ASHMEM_NAME_LEN] = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:87:    strncpy(name_buffer, name, sizeof(name_buffer));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:88:    name_buffer[sizeof(name_buffer)-1] = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:90:    int ret = ioctl(fd, ASHMEM_SET_NAME, name_buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:103:static LorieBuffer* allocate(int32_t width, int32_t stride, int32_t height, int8_t format, int8_t type, AHardwareBuffer *buf, int fd, size_t size, off_t offset, bool takeFd) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:104:    AHardwareBuffer_Desc desc = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:106:    bool acceptable = (format == AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM || format == AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM) && width > 0 && height > 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:107:    LorieBuffer b = { .desc = { .width = width, .stride = stride, .height = height, .format = format, .type = type, .buffer = buf, .id = id++ }, .fd = takeFd ? fd : dup(fd), .size = size, .offset = offset };
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:109:    if (type != LORIEBUFFER_AHARDWAREBUFFER && !acceptable)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:115:        case LORIEBUFFER_REGULAR:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:120:        case LORIEBUFFER_FD:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:130:        case LORIEBUFFER_AHARDWAREBUFFER: {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:131:            if (!b.desc.buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:134:            AHardwareBuffer_describe(b.desc.buffer, &desc);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:144:    LorieBuffer* buffer = calloc(1, sizeof(*buffer));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:145:    if (!buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:147:            case LORIEBUFFER_REGULAR:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:150:            case LORIEBUFFER_FD:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:154:            case LORIEBUFFER_AHARDWAREBUFFER:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:155:                AHardwareBuffer_release(b.desc.buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:163:    *buffer = b;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:164:    xorg_list_init(&buffer->link);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:165:    return buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:168:__LIBC_HIDDEN__ LorieBuffer* LorieBuffer_allocate(int32_t width, int32_t height, int8_t format, int8_t type) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:171:    AHardwareBuffer *ahardwarebuffer = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:173:    if (type == LORIEBUFFER_FD) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:175:        fd = LorieBuffer_createRegion("LorieBuffer", size);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:178:    } else if (type == LORIEBUFFER_AHARDWAREBUFFER) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:179:        AHardwareBuffer_Desc desc = { .width = width, .height = height, .format = format, .layers = 1,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:180:                .usage = AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN | AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN | AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE };
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:181:        int err = AHardwareBuffer_allocate(&desc, &ahardwarebuffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:183:            dprintf(2, "FATAL: failed to allocate AHardwareBuffer (width %d height %d format %d): error %d\n", width, height, format, err);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:186:    return allocate(width, width, height, format, type, ahardwarebuffer, fd, size, 0, true);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:189:__LIBC_HIDDEN__ LorieBuffer* LorieBuffer_wrapFileDescriptor(int32_t width, int32_t stride, int32_t height, int8_t format, int fd, off_t offset) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:190:    return allocate(width, stride, height, format, LORIEBUFFER_FD, NULL, fd, stride * height * sizeof(uint32_t), offset, false);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:193:__LIBC_HIDDEN__ LorieBuffer* LorieBuffer_wrapAHardwareBuffer(AHardwareBuffer* buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:194:    return allocate(0, 0, 0, 0, LORIEBUFFER_AHARDWAREBUFFER, buffer, -1, 0, 0, false);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:197:__LIBC_HIDDEN__ void LorieBuffer_convert(LorieBuffer* buffer, int8_t type, int8_t format) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:199:    if (!buffer || buffer->desc.type != LORIEBUFFER_REGULAR
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:200:        || (type != LORIEBUFFER_FD && type != LORIEBUFFER_AHARDWAREBUFFER)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:201:        || (format != AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM && format != AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:204:    if (type == LORIEBUFFER_FD) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:205:        size_t size = alignToPage(buffer->desc.stride * buffer->desc.height * sizeof(uint32_t));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:206:        int fd = LorieBuffer_createRegion("LorieBuffer", size);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:216:        pixman_blt(buffer->desc.data, data, buffer->desc.stride, buffer->desc.stride, 32, 32, 0, 0, 0, 0, buffer->desc.width, buffer->desc.height);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:218:        buffer->desc.type = type;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:219:        buffer->desc.format = format;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:220:        buffer->fd = fd;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:221:        buffer->size = size;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:222:        buffer->offset = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:223:        free(buffer->desc.data);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:224:        buffer->desc.data = data;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:226:        buffer->lockedData = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:227:        buffer->locked = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:229:        AHardwareBuffer *b = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:230:        AHardwareBuffer_Desc desc = { .width = buffer->desc.width, .height = buffer->desc.height, .format = format, .layers = 1,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:231:                .usage = AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN | AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN | AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE };
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:232:        int err = AHardwareBuffer_allocate(&desc, &b);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:236:        AHardwareBuffer_describe(b, &desc);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:238:        if (AHardwareBuffer_lock(b, AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN | AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN, -1, NULL, &data) == 0) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:239:            pixman_blt(buffer->desc.data, data, buffer->desc.stride, desc.stride, 32, 32, 0, 0, 0, 0, buffer->desc.width, buffer->desc.height);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:240:            AHardwareBuffer_unlock(b, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:243:        buffer->desc.type = type;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:244:        buffer->desc.format = format;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:245:        buffer->desc.stride = desc.stride;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:246:        buffer->desc.buffer = b;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:247:        free(buffer->desc.data);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:248:        buffer->desc.data = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:249:        buffer->lockedData = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:250:        buffer->locked = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:254:__LIBC_HIDDEN__ void __LorieBuffer_free(LorieBuffer* buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:255:    if (!buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:258:    xorg_list_del(&buffer->link);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:261:        glDeleteTextures(1, &buffer->id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:263:    if (eglGetCurrentDisplay() && buffer->image)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:264:        eglDestroyImageKHR(eglGetCurrentDisplay(), buffer->image);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:266:    switch (buffer->desc.type) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:267:        case LORIEBUFFER_REGULAR:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:268:            free(buffer->desc.data);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:270:        case LORIEBUFFER_FD:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:271:            munmap(buffer->desc.data, buffer->size);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:272:            close(buffer->fd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:274:        case LORIEBUFFER_AHARDWAREBUFFER:
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:275:            AHardwareBuffer_release(buffer->desc.buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:280:    free(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:283:__LIBC_HIDDEN__ const LorieBuffer_Desc* LorieBuffer_description(LorieBuffer* buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:284:    static const LorieBuffer_Desc none = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:285:    return buffer ? &buffer->desc : &none;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:288:__LIBC_HIDDEN__ int LorieBuffer_lock(LorieBuffer* buffer, void** out) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:290:    if (!buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:293:    if (buffer->locked) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:294:        dprintf(2, "tried to lock already locked buffer\n");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:296:            *out = buffer->lockedData;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:300:    if (buffer->desc.type == LORIEBUFFER_REGULAR || buffer->desc.type == LORIEBUFFER_FD)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:301:        buffer->lockedData = buffer->desc.data;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:302:    else if (buffer->desc.type == LORIEBUFFER_AHARDWAREBUFFER)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:303:        ret = AHardwareBuffer_lock(buffer->desc.buffer, AHARDWAREBUFFER_USAGE_CPU_READ_OFTEN | AHARDWAREBUFFER_USAGE_CPU_WRITE_OFTEN, -1, NULL, &buffer->lockedData);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:306:        *out = buffer->lockedData;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:308:    buffer->locked = 1;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:313:__LIBC_HIDDEN__ int LorieBuffer_unlock(LorieBuffer* buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:315:    if (!buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:318:    if (!buffer->locked) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:319:        dprintf(2, "tried to unlock non-locked buffer\n");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:323:    if (buffer->desc.type == LORIEBUFFER_AHARDWAREBUFFER)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:324:        ret = AHardwareBuffer_unlock(buffer->desc.buffer, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:326:    buffer->lockedData = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:327:    buffer->locked = false;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:332:__LIBC_HIDDEN__ void LorieBuffer_sendHandleToUnixSocket(LorieBuffer* _Nonnull buffer, int socketFd) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:333:    if (socketFd < 0 || !buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:336:    write(socketFd, buffer, sizeof(*buffer));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:337:    if (buffer->desc.type == LORIEBUFFER_FD)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:338:        ancil_send_fd(socketFd, buffer->fd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:339:    else if (buffer->desc.type == LORIEBUFFER_AHARDWAREBUFFER)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:340:        AHardwareBuffer_sendHandleToUnixSocket(buffer->desc.buffer, socketFd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:343:__LIBC_HIDDEN__ void LorieBuffer_recvHandleFromUnixSocket(int socketFd, LorieBuffer** outBuffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:344:    LorieBuffer buffer = {0}, *ret = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:345:    // We should read buffer from socket despite outbuffer is NULL, otherwise we will get protocol error
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:350:    buffer.refcount = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:351:    buffer.locked = false;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:352:    buffer.fd = -1;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:353:    buffer.lockedData = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:354:    __sync_fetch_and_add(&buffer.refcount, 1); // refcount is the first object in the struct
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:356:    read(socketFd, &buffer, sizeof(buffer));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:357:    buffer.image = NULL; // Only for process-local use
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:358:    if (buffer.desc.type == LORIEBUFFER_FD) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:359:        size_t size = buffer.desc.stride * buffer.desc.height * sizeof(uint32_t);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:360:        buffer.fd = ancil_recv_fd(socketFd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:361:        if (buffer.fd == -1) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:362:            if (outBuffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:363:                *outBuffer = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:367:        buffer.desc.data = mmap(NULL, size, PROT_READ|PROT_WRITE, MAP_SHARED, buffer.fd, 0);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:368:        if (buffer.desc.data == NULL || buffer.desc.data == MAP_FAILED) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:369:            close(buffer.fd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:370:            if (outBuffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:371:                *outBuffer = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:374:    } else if (buffer.desc.type == LORIEBUFFER_AHARDWAREBUFFER)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:375:        AHardwareBuffer_recvHandleFromUnixSocket(socketFd, &buffer.desc.buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:379:    if (outBuffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:380:        ret = calloc(1, sizeof(buffer));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:383:        if (buffer.fd >= 0)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:384:            close(buffer.fd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:385:        if (buffer.desc.buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:386:            AHardwareBuffer_release(buffer.desc.buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:387:        if (outBuffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:388:            outBuffer = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:392:    *ret = buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:394:    *outBuffer = ret;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:397:__LIBC_HIDDEN__ void LorieBuffer_attachToGL(LorieBuffer* buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:399:    if (!eglGetCurrentDisplay() || !buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:402:    if (buffer->image == NULL && buffer->desc.buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:403:        buffer->image = eglCreateImageKHR(eglGetCurrentDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, eglGetNativeClientBufferANDROID(buffer->desc.buffer), imageAttributes);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:405:    glGenTextures(1, &buffer->id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:406:    glBindTexture(GL_TEXTURE_2D, buffer->id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:410:    if (buffer->image)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:411:        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, buffer->image);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:412:    else if (buffer->desc.data && buffer->desc.width > 0 && buffer->desc.height > 0) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:413:        int format = buffer->desc.format == AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM ? GL_BGRA_EXT : GL_RGBA;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:415:        glTexImage2D(GL_TEXTURE_2D, 0, format, buffer->desc.stride, buffer->desc.height, 0, format, GL_UNSIGNED_BYTE, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:419:__LIBC_HIDDEN__ void LorieBuffer_bindTexture(LorieBuffer *buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:420:    if (!buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:423:    glBindTexture(GL_TEXTURE_2D, buffer->id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:424:    if (buffer->desc.type == LORIEBUFFER_FD)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:425:        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, buffer->desc.stride, buffer->desc.height, buffer->desc.format == AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM ? GL_BGRA_EXT : GL_RGBA, GL_UNSIGNED_BYTE, buffer->desc.data);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:428:__LIBC_HIDDEN__ int LorieBuffer_getWidth(LorieBuffer *buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:429:    return LorieBuffer_description(buffer)->width;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:432:__LIBC_HIDDEN__ int LorieBuffer_getHeight(LorieBuffer *buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:433:    return LorieBuffer_description(buffer)->height;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:436:__LIBC_HIDDEN__ bool LorieBuffer_isRgba(LorieBuffer *buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:437:    return LorieBuffer_description(buffer)->format != AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:440:__LIBC_HIDDEN__ void LorieBuffer_addToList(LorieBuffer* _Nullable buffer, struct xorg_list* _Nullable list) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:441:    if (buffer && list) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:442:        xorg_list_del(&buffer->link);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:443:        xorg_list_add(&buffer->link, list);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:447:__LIBC_HIDDEN__ void LorieBuffer_removeFromList(LorieBuffer* _Nullable buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:448:    if (buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:449:        xorg_list_del(&buffer->link);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:452:__LIBC_HIDDEN__ LorieBuffer* _Nullable LorieBufferList_first(struct xorg_list* _Nullable list) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:453:    return xorg_list_is_empty(list) ? NULL : xorg_list_first_entry(list, LorieBuffer, link);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:456:__LIBC_HIDDEN__ LorieBuffer* _Nullable LorieBufferList_findById(struct xorg_list* _Nullable list, uint64_t id) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:457:    LorieBuffer *buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:458:    xorg_list_for_each_entry(buffer, list, link)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:459:        if (buffer->desc.id == id)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:460:            return buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:471:    } ancillary_data_buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:479:            .msg_control = &ancillary_data_buffer,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:502:    } ancillary_data_buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:510:            .msg_control = &ancillary_data_buffer,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:4:#include <android/hardware_buffer.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:8:#define AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM 5 // Stands to HAL_PIXEL_FORMAT_BGRA_8888
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:11:    LORIEBUFFER_UNKNOWN __unused,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:12:    LORIEBUFFER_REGULAR,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:13:    LORIEBUFFER_FD,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:14:    LORIEBUFFER_AHARDWAREBUFFER,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:21:    AHardwareBuffer* _Nullable buffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:23:} LorieBuffer_Desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:25:typedef struct LorieBuffer LorieBuffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:34:int LorieBuffer_createRegion(char const* _Nonnull name, size_t size);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:37: * Allocates new shareable buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:38: * It is a reference counted object. The returned buffer has a reference count of 1.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:40: * @param width width of buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:41: * @param height height of buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:42: * @param format format of buffer. Accepts AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM or AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:43: * @param type type of buffer. Accepts LORIEBUFFER_REGULAR or LORIEBUFFER_AHARDWAREBUFFER.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:44: * @return returns the buffer itself or NULL on failure.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:46:LorieBuffer* _Nullable LorieBuffer_allocate(int32_t width, int32_t height, int8_t format, int8_t type);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:49: * Wraps given memory fragment file descriptor into LorieBuffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:52: * @param width width of buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:53: * @param height height of buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:54: * @param format format of buffer. Accepts AHARDWAREBUFFER_FORMAT_B8G8R8A8_UNORM or AHARDWAREBUFFER_FORMAT_R8G8B8X8_UNORM
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:55: * @param fd file descriptor of buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:60:LorieBuffer* _Nullable LorieBuffer_wrapFileDescriptor(int32_t width, int32_t stride, int32_t height, int8_t format, int fd, off_t offset);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:63: * Wraps given AHardwareBuffer into LorieBuffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:64: * Takes ownership on the given AHardwareBuffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:66: * @param buffer buffer to be wrapped
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:69:LorieBuffer* _Nullable LorieBuffer_wrapAHardwareBuffer(AHardwareBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:72: * Convert regular buffer to given type.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:74: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:78:void LorieBuffer_convert(LorieBuffer* _Nullable buffer, int8_t type, int8_t format);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:81: * Acquire a reference on the given LorieBuffer object.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:86: * @param buffer the buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:88:STATIC_INLINE void LorieBuffer_acquire(LorieBuffer* _Nullable buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:89:    if (!buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:92:    __sync_fetch_and_add((int*) buffer, 1); // refcount is the first object in the struct
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:97: * AHardwareBuffer_acquire() or AHardwareBuffer_allocate().
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:99: * @param buffer the buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:101:STATIC_INLINE void LorieBuffer_release(LorieBuffer* _Nullable buffer) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:102:    void __LorieBuffer_free(LorieBuffer* buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:103:    if (buffer && __sync_fetch_and_sub((int16_t*) buffer, 1) == 1) // refcount is the first object in the struct
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:104:        __LorieBuffer_free(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:108: * Return a description of the LorieBuffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:110: * @param buffer the buffer to be described
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:113:const LorieBuffer_Desc* _Nonnull LorieBuffer_description(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:116: * Lock the AHardwareBuffer for direct CPU access.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:117: * See AHardwareBuffer_lock() description for details
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:119: * @param buffer the buffer to be locked
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:120: * @param outDesc description of the buffer to be locked
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:121: * @param out description of the buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:124:int LorieBuffer_lock(LorieBuffer* _Nullable buffer, void* _Nullable * _Nonnull out);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:127: * Unlock the AHardwareBuffer from direct CPU access.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:128: * See AHardwareBuffer_unlock() description for details
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:130: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:133:int LorieBuffer_unlock(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:136: * Send the AHardwareBuffer to an AF_UNIX socket.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:138: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:141:void LorieBuffer_sendHandleToUnixSocket(LorieBuffer* _Nonnull buffer, int socketFd);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:144: * Receive an AHardwareBuffer from an AF_UNIX socket.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:147: * @param outBuffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:149:void LorieBuffer_recvHandleFromUnixSocket(int socketFd, LorieBuffer* _Nullable * _Nullable outBuffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:152: * Attach buffer to GL. Must be done on GL thread.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:153: * After attaching subsequent call to LorieBuffer_release must be done only from GL thread.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:155: * @param buffer the buffer to be attached.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:157:void LorieBuffer_attachToGL(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:160: * Call glBindTexture for the buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:162: * @param buffer the buffer to be bound.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:164:void LorieBuffer_bindTexture(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:167: * Get width of the buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:169: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:173:int LorieBuffer_getWidth(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:175: * Get height of the buffer.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:177: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:180:int LorieBuffer_getHeight(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:183: * Check if the buffer is RGBA.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:185: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:188:bool LorieBuffer_isRgba(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:193: * Add the buffer to xorg_list.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:195: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:198:void LorieBuffer_addToList(LorieBuffer* _Nullable buffer, struct xorg_list* _Nullable list);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:201: * Remove the buffer from xorg_list.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:203: * @param buffer
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:205:void LorieBuffer_removeFromList(LorieBuffer* _Nullable buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:208: * Get the first buffer in the list.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:211: * @return buffer if it is present, NULL otherwise.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:213:LorieBuffer* _Nullable LorieBufferList_first(struct xorg_list* _Nullable list);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:216: * Find the buffer with given ID in the list
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:220: * @return buffer if it is present, NULL otherwise.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.h:222:LorieBuffer* _Nullable LorieBufferList_findById(struct xorg_list* _Nullable list, uint64_t id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:41:} CharBuffer = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:49:        char buffer[1024] = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:50:        sprintf(buffer, "class %s not found", name);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:51:        log(ERROR, "%s", buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:52:        (*env)->FatalError(env, buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:63:        char buffer[1024] = {0};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:64:        sprintf(buffer, "method %s %s not found", name, signature);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:65:        log(ERROR, "%s", buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:66:        (*env)->FatalError(env, buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:114:        Charset.decode = FindMethodOrDie(env, Charset.self, "decode", "(Ljava/nio/ByteBuffer;)Ljava/nio/CharBuffer;", JNI_FALSE);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:116:        CharBuffer.self = FindClassOrDie(env,  "java/nio/CharBuffer");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:117:        CharBuffer.toString = FindMethodOrDie(env, CharBuffer.self, "toString", "()Ljava/lang/String;", JNI_FALSE);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:146:        rendererRemoveAllBuffers();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:166:                    jobject bb = (*env)->NewDirectByteBuffer(env, clipboard, strlen(clipboard));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:171:                    jstring str = (*env)->CallObjectMethod(env, cb, CharBuffer.toString);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:197:                case EVENT_ADD_BUFFER: {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:198:                    static LorieBuffer* buffer = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:199:                    const LorieBuffer_Desc* desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:200:                    LorieBuffer_recvHandleFromUnixSocket(conn_fd, &buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:201:                    desc = LorieBuffer_description(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:202:                    log(INFO, "Received shared buffer width %d stride %d height %d format %d type %d id %llu", desc->width, desc->stride, desc->height, desc->format, desc->type, desc->id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:203:                    rendererAddBuffer(buffer);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:206:                case EVENT_REMOVE_BUFFER: {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:207:                    rendererRemoveBuffer(e.removeBuffer.id);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/activity.c:229:        rendererRemoveAllBuffers();

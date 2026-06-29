@@ -1,0 +1,138 @@
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/FullscreenWorkaround.java:60:        v.getWindowVisibleDisplayFrame(r);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:55:import android.view.Display;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:132:            actionBar.setDisplayHomeAsUpEnabled(true);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:461:        public void onDisplayPreferenceDialog(@NonNull Preference preference) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:486:            } else super.onDisplayPreferenceDialog(preference);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:751:                if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(key))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:752:                    return builtInDisplayPreferences.getBoolean(key, (boolean) defValue);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:758:                if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(key)) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:759:                    builtInDisplayPreferences.edit().putBoolean(key, v).commit();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:760:                    recheckStoringSecondaryDisplayPreferences();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:840:        static boolean storeSecondaryDisplayPreferencesSeparately = false;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:843:        protected SharedPreferences builtInDisplayPreferences;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:844:        protected SharedPreferences secondaryDisplayPreferences;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:849:            builtInDisplayPreferences = PreferenceManager.getDefaultSharedPreferences(ctx);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:850:            secondaryDisplayPreferences = ctx.getSharedPreferences("secondary", Context.MODE_PRIVATE);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:851:            recheckStoringSecondaryDisplayPreferences();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:854:        protected void recheckStoringSecondaryDisplayPreferences() {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:855:            storeSecondaryDisplayPreferencesSeparately = builtInDisplayPreferences.getBoolean("storeSecondaryDisplayPreferencesSeparately", false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:856:            boolean isExternalDisplay = ((WindowManager) ctx.getSystemService(WINDOW_SERVICE)).getDefaultDisplay().getDisplayId() != Display.DEFAULT_DISPLAY;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:857:            preferences = (storeSecondaryDisplayPreferencesSeparately && isExternalDisplay) ? secondaryDisplayPreferences : builtInDisplayPreferences;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:861:            if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(k)) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:862:                builtInDisplayPreferences.edit().putBoolean(k, v).commit();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:863:                recheckStoringSecondaryDisplayPreferences();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:868:            if ("storeSecondaryDisplayPreferencesSeparately".contentEquals(k))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:869:                return builtInDisplayPreferences.getBoolean(k, d);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:887:        public boolean isSecondaryDisplayPreferences() {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LoriePreferences.java:888:            return preferences == secondaryDisplayPreferences;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:18:import android.hardware.display.DisplayManager;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:22:import android.util.DisplayMetrics;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:23:import android.view.Display;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:95:    private final DisplayMetrics mMetrics = new DisplayMetrics();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:138:    private static DisplayManager mDisplayManager;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:139:    private static int mDisplayRotation;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:140:    private static final DisplayManager.DisplayListener mDisplayListener = new DisplayManager.DisplayListener() {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:142:        public void onDisplayAdded(int displayId) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:143:            mDisplayRotation = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY).getRotation() % 4;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:147:        public void onDisplayRemoved(int displayId) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:148:            mDisplayRotation = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY).getRotation() % 4;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:152:        public void onDisplayChanged(int displayId) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:153:            mDisplayRotation = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY).getRotation() % 4;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:181:        if (mDisplayManager == null) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:182:            mDisplayManager = (DisplayManager) mActivity.getSystemService(Context.DISPLAY_SERVICE);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:183:            mDisplayRotation = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY).getRotation() % 4;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:184:            mDisplayManager.registerDisplayListener(mDisplayListener, null);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:202:        float density = /*desktop*/ activity.getResources().getDisplayMetrics().density;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:611:                        mDisplayRotation : capturedPointerTransformation;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:37:import android.util.DisplayMetrics;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:103:            prefs.recheckStoringSecondaryDisplayPreferences();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:396:        p.width = (int) (width * getResources().getDisplayMetrics().density);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:397:        p.height = (int) (height * getResources().getDisplayMetrics().density);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:399:        v.setMinimumWidth((int) (width * getResources().getDisplayMetrics().density));
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:400:        v.setMinimumHeight((int) (height * getResources().getDisplayMetrics().density));
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:574:        prefs.recheckStoringSecondaryDisplayPreferences();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:662:        layoutParams.height = Math.round(37.5f * getResources().getDisplayMetrics().density *
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:734:        prefs.recheckStoringSecondaryDisplayPreferences();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:765:                    getWindow().getAttributes().layoutInDisplayCutoutMode = (SDK_INT >= VERSION_CODES.R) ?
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:769:                    getWindow().getAttributes().layoutInDisplayCutoutMode = LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:878:    public static void getRealMetrics(DisplayMetrics m) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:881:                getInstance().getLorieView().getDisplay() != null)
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:882:            getInstance().getLorieView().getDisplay().getRealMetrics(m);
+/root/projeto/termux-x11/app/src/main/res/xml/preferences.xml:60:        <SwitchPreferenceCompat app:key="storeSecondaryDisplayPreferencesSeparately" app:defaultValue="false" />
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:29:import android.view.Display;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:673:        int framerate = (int) (getDisplay() != null ? getDisplay().getRefreshRate() : 30);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:675:        if (getDisplay() == null || getDisplay().getDisplayId() == Display.DEFAULT_DISPLAY)
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:98:     * @param style The style to pass to {@link #getCharDisplayMapForStyle(String)} to get the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:99:     *              {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the display text
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:102:     * @param extraKeyAliasMap The {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:107:                         @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyAliasMap) throws JSONException {
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:108:        mButtons = initExtraKeysInfo(propertiesInfo, getCharDisplayMapForStyle(style), extraKeyAliasMap);
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:116:     * @param extraKeyDisplayMap The {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:120:     *                           {@link #getCharDisplayMapForStyle(String)}.
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:121:     * @param extraKeyAliasMap The {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:126:                         @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyDisplayMap,
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:127:                         @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyAliasMap) throws JSONException {
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:128:        mButtons = initExtraKeysInfo(propertiesInfo, extraKeyDisplayMap, extraKeyAliasMap);
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:132:                                                 @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyDisplayMap,
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:133:                                                 @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyAliasMap) throws JSONException {
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:158:                    button = new ExtraKeyButton(jobject, extraKeyDisplayMap, extraKeyAliasMap);
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:162:                    ExtraKeyButton popup = new ExtraKeyButton(popupJobject, extraKeyDisplayMap, extraKeyAliasMap);
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:163:                    button = new ExtraKeyButton(jobject, popup, extraKeyDisplayMap, extraKeyAliasMap);
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:175:     * {@link ExtraKeyButton#ExtraKeyButton(JSONObject, ExtraKeyButton, ExtraKeysConstants.ExtraKeyDisplayMap, ExtraKeysConstants.ExtraKeyDisplayMap)}.
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:195:    public static ExtraKeysConstants.ExtraKeyDisplayMap getCharDisplayMapForStyle(String style) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:204:                return new ExtraKeysConstants.ExtraKeyDisplayMap();
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:62:    public static class ExtraKeyDisplayMap extends CleverMap<String, String> {}
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:73:        public static final ExtraKeyDisplayMap CLASSIC_ARROWS_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:74:            // classic arrow keys (for ◀ ▶ ▲ ▼ @see arrowVariationDisplay)
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:81:        public static final ExtraKeyDisplayMap WELL_KNOWN_CHARACTERS_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:97:        public static final ExtraKeyDisplayMap LESS_KNOWN_CHARACTERS_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:106:        public static final ExtraKeyDisplayMap NOT_KNOWN_ISO_CHARACTERS = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:114:        public static final ExtraKeyDisplayMap NICER_LOOKING_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:122:        public static final ExtraKeyDisplayMap FULL_ISO_CHAR_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:133:        public static final ExtraKeyDisplayMap ARROWS_ONLY_CHAR_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:135:            /* putAll(wellKnownCharactersDisplay); */ // REMOVED
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:136:            /* putAll(lessKnownCharactersDisplay); */ // REMOVED
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:143:        public static final ExtraKeyDisplayMap LOTS_OF_ARROWS_CHAR_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:153:        public static final ExtraKeyDisplayMap DEFAULT_CHAR_DISPLAY = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysConstants.java:167:    public static final ExtraKeyDisplayMap CONTROL_CHARS_ALIASES = new ExtraKeyDisplayMap() {{
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbfile.patch:5:@@ -202,9 +202,7 @@ XkbAtomGetString(Display *dpy, Atom atm)
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbfile.patch:16:@@ -214,10 +212,7 @@ XkbInternAtom(Display *dpy, const char *name, Bool onlyIfExists)
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:56:     * @param extraKeyDisplayMap The {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:59:     * @param extraKeyAliasMap The {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:63:                          @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyDisplayMap,
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:64:                          @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyAliasMap) throws JSONException {
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:65:        this(config, null, extraKeyDisplayMap, extraKeyAliasMap);
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:73:     * @param extraKeyDisplayMap The {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:76:     * @param extraKeyAliasMap The {@link ExtraKeysConstants.ExtraKeyDisplayMap} that defines the
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:80:                          @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyDisplayMap,
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:81:                          @NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyAliasMap) throws JSONException {
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:108:                .map(key -> extraKeyDisplayMap.get(key, key))
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeyButton.java:126:    public static String replaceAlias(@NonNull ExtraKeysConstants.ExtraKeyDisplayMap extraKeyAliasMap, String key) {
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:152:-static Display *inDpy;
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:153:-static Display *outDpy;
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:783:-static Display *
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:784:-GetDisplay(const char *program, const char *dpyName)
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:787:-    Display *dpy;
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:791:-    dpy = XkbOpenDisplay(dpyName, NULL, NULL, &mjr, &mnr, &error);
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:815:-            WSGO("Unknown error %d from XkbOpenDisplay\n", error);
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:874:-        inDpy = GetDisplay(argv[0], inDpyName);
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:883:-        outDpy = GetDisplay(argv[0], outDpyName);
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:982:-            (XkbChangeKbdDisplay(outDpy, &result) != Success))
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:1050:-        XCloseDisplay(inDpy);
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:1053:-        XCloseDisplay(outDpy);
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:38:    <string name="lorie_pref_displayResolutionMode">Display resolution mode</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:39:    <string name="lorie_pref_displayScale">Display scale, %</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:40:    <string name="lorie_pref_displayResolutionExact">Display resolution</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:41:    <string name="lorie_pref_displayResolutionCustom">Display resolution</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:42:    <string name="lorie_pref_displayFilteringMode">Display filtering mode</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:97:    <string name="lorie_pref_storeSecondaryDisplayPreferencesSeparately">Store preferences for secondary displays separately</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:98:    <string name="lorie_pref_storeSecondaryDisplayPreferencesSeparately_summary">Open this screen on display you want to configure</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:119:    <string name="lorie_pref_summary_requiresTrackpadAndNative">Requires "Touchscreen input mode" to be "Trackpad" and "Display resolution mode" to be not "native"</string>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:115:static EGLDisplay egl_display = EGL_NO_DISPLAY;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:227:    egl_display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:338:        egl_display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:263:    if (eglGetCurrentDisplay() && buffer->image)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:264:        eglDestroyImageKHR(eglGetCurrentDisplay(), buffer->image);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:399:    if (!eglGetCurrentDisplay() || !buffer)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:403:        buffer->image = eglCreateImageKHR(eglGetCurrentDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, eglGetNativeClientBufferANDROID(buffer->desc.buffer), imageAttributes);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:225:    pScreenPtr->DisplayCursor(lorieMouse, pScreenPtr, rootCursor);

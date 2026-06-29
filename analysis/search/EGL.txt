@@ -1,0 +1,102 @@
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:287:target_link_libraries(Xlorie "-Wl,--whole-archive" ${XSERVER_LIBS} "-Wl,--no-whole-archive" android mediandk log m z EGL GLESv2)
+/root/projeto/termux-x11/app/src/main/cpp/patches/dix-config.h.in:26:#undef GLAMOR_HAS_EGL_QUERY_DMABUF
+/root/projeto/termux-x11/app/src/main/cpp/patches/dix-config.h.in:27:#undef GLAMOR_HAS_EGL_QUERY_DRIVER
+/root/projeto/termux-x11/app/src/main/cpp/lorie/shm/LICENSE:27:(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:10:#define EGL_EGLEXT_PROTOTYPES
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:15:#include <EGL/egl.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:16:#include <EGL/eglext.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:39:        case EGL_SUCCESS: desc = NULL; // "No error"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:40:        E(EGL_NOT_INITIALIZED, "EGL not initialized or failed to initialize");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:41:        E(EGL_BAD_ACCESS, "Resource inaccessible");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:42:        E(EGL_BAD_ALLOC, "Cannot allocate resources");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:43:        E(EGL_BAD_ATTRIBUTE, "Unrecognized attribute or attribute value");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:44:        E(EGL_BAD_CONTEXT, "Invalid EGL context");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:45:        E(EGL_BAD_CONFIG, "Invalid EGL frame buffer configuration");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:46:        E(EGL_BAD_CURRENT_SURFACE, "Current surface is no longer valid");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:47:        E(EGL_BAD_DISPLAY, "Invalid EGL display");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:48:        E(EGL_BAD_SURFACE, "Invalid surface");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:49:        E(EGL_BAD_MATCH, "Inconsistent arguments");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:50:        E(EGL_BAD_PARAMETER, "Invalid argument");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:51:        E(EGL_BAD_NATIVE_PIXMAP, "Invalid native pixmap");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:52:        E(EGL_BAD_NATIVE_WINDOW, "Invalid native window");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:53:        E(EGL_CONTEXT_LOST, "Context lost");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:115:static EGLDisplay egl_display = EGL_NO_DISPLAY;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:116:static EGLContext ctx = EGL_NO_CONTEXT;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:117:static EGLSurface defaultSfc = EGL_NO_SURFACE, sfc = EGL_NO_SURFACE;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:118:static EGLConfig cfg = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:189:static EGLint configAttribs[] = {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:190:        EGL_SURFACE_TYPE, EGL_WINDOW_BIT,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:191:        EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:192:        EGL_RED_SIZE, 8,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:193:        EGL_GREEN_SIZE, 8,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:194:        EGL_BLUE_SIZE, 8,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:195:        EGL_ALPHA_SIZE, 0,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:196:        EGL_NONE
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:199:const EGLint ctxattribs[] = {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:200:        EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:216:    EGLint major, minor;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:217:    EGLint numConfigs;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:218:    EGLint *const alphaAttrib = &configAttribs[11];
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:227:    egl_display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:228:    if (egl_display == EGL_NO_DISPLAY)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:229:        return printEglError("Got no EGL display", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:231:    if (eglInitialize(egl_display, &major, &minor) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:232:        return printEglError("Unable to initialize EGL", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:234:    log("Xlorie: Initialized EGL version %d.%d\n", major, minor);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:235:    eglBindAPI(EGL_OPENGL_ES_API);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:237:    if (eglChooseConfig(egl_display, configAttribs, &cfg, 1, &numConfigs) != EGL_TRUE &&
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:239:        eglChooseConfig(egl_display, configAttribs, &cfg, 1, &numConfigs) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:243:    if (ctx == EGL_NO_CONTEXT)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:246:    // Weird devices without proper EGL_KHR_surfaceless_context support
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:322:    const EGLint imageAttributes[] = {EGL_IMAGE_PRESERVED_KHR, EGL_TRUE, EGL_NONE};
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:323:    EGLint numConfigs;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:324:    EGLClientBuffer clientBuffer;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:325:    EGLImageKHR img;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:326:    EGLint major, minor;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:337:    if (egl_display == EGL_NO_DISPLAY) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:338:        egl_display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:339:        if (egl_display == EGL_NO_DISPLAY)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:340:            return vprintEglError("Got no EGL display", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:343:    if (eglInitialize(egl_display, &major, &minor) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:344:        return vprintEglError("Unable to initialize EGL", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:346:    loge("Xlorie: Initialized EGL version %d.%d\n", major, minor);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:347:    eglBindAPI(EGL_OPENGL_ES_API);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:373:        return vprintEglError("Failed to obtain EGLClientBuffer from AHardwareBuffer, forcing legacy drawing", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:376:    if (!(img = eglCreateImageKHR(egl_display, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, clientBuffer, imageAttributes))) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:377:        loge("Failed to obtain EGLImageKHR from EGLClientBuffer");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:383:        // EGL does not provide functions to query texture format in runtime.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:388:        configAttribs[1] = EGL_PBUFFER_BIT;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:389:        EGLConfig checkcfg = 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:391:        if (eglChooseConfig(egl_display, configAttribs, &checkcfg, 1, &numConfigs) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:394:        EGLContext testctx = eglCreateContext(egl_display, checkcfg, NULL, ctxattribs);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:395:        if (testctx == EGL_NO_CONTEXT)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:398:        const EGLint pbufferAttributes[] = {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:399:                EGL_WIDTH, 64,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:400:                EGL_HEIGHT, 64,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:401:                EGL_NONE,
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:403:        EGLSurface checksfc = eglCreatePbufferSurface(egl_display, checkcfg, pbufferAttributes);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:405:        if (eglMakeCurrent(egl_display, checksfc, checksfc, testctx) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:411:        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, img); checkGlError();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:421:        eglMakeCurrent(egl_display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:502:    // We should wait until renderer destroys EGLSurface before SurfaceCallback::surfaceDestroyed finishes
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:513:static inline __always_inline void releaseWinAndSurface(ANativeWindow** anw, EGLSurface *esfc) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:517:        if (eglMakeCurrent(egl_display, defaultSfc, defaultSfc, ctx) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:518:            return vprintEglError("eglMakeCurrent failed (EGL_NO_SURFACE)", __LINE__);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:519:        if (eglDestroySurface(egl_display, *esfc) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:584:    if (sfc == EGL_NO_SURFACE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:587:    if (eglMakeCurrent(egl_display, sfc, sfc, ctx) != EGL_TRUE) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:609:    EGLSync fence;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:720:    fence = eglCreateSyncKHR(egl_display, EGL_SYNC_FENCE_KHR, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:737:    eglClientWaitSyncKHR(egl_display, fence, 0, EGL_FOREVER);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:742:    if (eglSwapBuffers(egl_display, sfc) != EGL_TRUE)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:751:    fence = eglCreateSyncKHR(egl_display, EGL_SYNC_FENCE_KHR, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:752:    eglClientWaitSyncKHR(egl_display, fence, EGL_SYNC_FLUSH_COMMANDS_BIT_KHR, EGL_FOREVER);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:189:     * On some devices, there is no way to make EGL/GLES2 render a frame without calling eglSwapBuffers;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/lorie.h:191:     * The only way to force EGL to render a frame and flush the command queue is by invoking eglSwapBuffers.
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:6:#define EGL_EGLEXT_PROTOTYPES
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:17:#include <EGL/egl.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:18:#include <EGL/eglext.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:38:    EGLImage image;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:398:    const EGLint imageAttributes[] = { EGL_IMAGE_PRESERVED_KHR, EGL_TRUE, EGL_NONE };
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:403:        buffer->image = eglCreateImageKHR(eglGetCurrentDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, eglGetNativeClientBufferANDROID(buffer->desc.buffer), imageAttributes);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:411:        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, buffer->image);

@@ -1,0 +1,14 @@
+/root/projeto/termux-x11/app/src/main/cpp/patches/dix-config.h.in:119:#define RANDR 1
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:369:    clientBuffer = eglGetNativeClientBufferANDROID(new);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:580:static Bool lorieRandRInit(ScreenPtr pScreen) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:654:          || !lorieRandRInit(pScreen)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:22:#include <randrstr.h>
+/root/projeto/termux-x11/app/src/main/cpp/lorie/buffer.c:403:        buffer->image = eglCreateImageKHR(eglGetCurrentDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_ANDROID, eglGetNativeClientBufferANDROID(buffer->desc.buffer), imageAttributes);
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:55:        "xserver/randr"
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:172:set(RANDR_SOURCES
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:173:        randr.c rrcrtc.c rrdispatch.c rrinfo.c rrlease.c rrmode.c rrmonitor.c rroutput.c rrpointer.c
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:176:list(TRANSFORM RANDR_SOURCES PREPEND "xserver/randr/")
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:177:add_library(xserver_randr STATIC ${RANDR_SOURCES})
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:178:target_include_directories(xserver_randr PRIVATE ${inc})
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:179:target_compile_options(xserver_randr PRIVATE ${compile_options})
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:267:foreach (part glx glxvnd fb mi dix composite damageext dbe randr miext_damage render present xext

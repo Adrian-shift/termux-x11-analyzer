@@ -1,0 +1,3 @@
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:84:} lorieScreenInfo;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:87:static lorieScreenInfo lorieScreen = {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:701:void InitOutput(ScreenInfo * screen_info, int argc, char **argv) {

@@ -1,0 +1,21 @@
+/root/projeto/termux-x11/app/src/main/cpp/recipes/xserver.cmake:279:        "lorie/InitOutput.c"
+/root/projeto/termux-x11/app/src/main/aidl/com/termux/x11/ICmdEntryInterface.aidl:6:    ParcelFileDescriptor getLogcatOutput();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:571:               Rotation rotation, int numOutput, RROutputPtr *outputs) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:572:    return (crtc && mode) ? RRCrtcNotify(crtc, mode, x, y, rotation, NULL, numOutput, outputs) : FALSE;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:582:    RROutputPtr output;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:600:        || !(output = RROutputCreate(pScreen, pvfb->root.name, sizeof(pvfb->root.name), NULL))
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:602:        || !RROutputSetClones(output, NULL, 0)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:603:        || !RROutputSetModes(output, &mode, 1, 0)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:604:        || !RROutputSetCrtcs(output, &crtc, 1)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:605:        || !RROutputSetConnection(output, RR_Connected)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:673:    RROutputPtr output = RRFirstOutput(pScreen);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:691:        RROutputSetModes(output, &mode, 1, 0);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:701:void InitOutput(ScreenInfo * screen_info, int argc, char **argv) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:508:Java_com_termux_x11_CmdEntryPoint_getLogcatOutput(JNIEnv *env, __unused jobject cls) {
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:30:    <string name="lorie_pref_output">Output</string>
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:520:                ParcelFileDescriptor logcatOutput = service.getLogcatOutput();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:521:                if (logcatOutput != null)
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:522:                    LorieView.startLogcat(logcatOutput.detachFd());
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/CmdEntryPoint.java:26:import java.io.OutputStream;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/CmdEntryPoint.java:151:            System.setErr(new PrintStream(new OutputStream() { public void write(int arg0) {} }));
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/CmdEntryPoint.java:172:    public native ParcelFileDescriptor getLogcatOutput();

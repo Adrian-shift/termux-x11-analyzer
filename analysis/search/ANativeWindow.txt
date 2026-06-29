@@ -1,0 +1,14 @@
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:119:static ANativeWindow *defaultWin = NULL, *win = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:125:static volatile ANativeWindow* pendingWin = NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:267:    ANativeWindow_acquire(defaultWin);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:482:    ANativeWindow* newWin = jsfc ? ANativeWindow_fromSurface(env, jsfc) : NULL;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:484:        ANativeWindow_acquire(newWin);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:488:        ANativeWindow_release(newWin);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:494:        ANativeWindow_release(pendingWin);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:513:static inline __always_inline void releaseWinAndSurface(ANativeWindow** anw, EGLSurface *esfc) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:525:        ANativeWindow_release(*anw);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:560:    int width = pendingWin ? ANativeWindow_getWidth(pendingWin) : 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:561:    int height = pendingWin ? ANativeWindow_getHeight(pendingWin) : 0;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:599:    glViewport(0, 0, ANativeWindow_getWidth(win), ANativeWindow_getHeight(win));
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:636:    int surfaceH = ANativeWindow_getHeight(win);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/renderer.c:637:    int surfaceW = ANativeWindow_getWidth(win);

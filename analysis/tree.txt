@@ -1,0 +1,221 @@
+/root/projeto/termux-x11
+|-- LICENSE
+|-- README.md
+|-- SECURITY.md
+|-- app
+|   |-- build.gradle
+|   |-- proguard-rules.pro
+|   |-- src
+|   |   `-- main
+|   |       |-- AndroidManifest.xml
+|   |       |-- aidl
+|   |       |   `-- com
+|   |       |       `-- termux
+|   |       |           `-- x11
+|   |       |               |-- ICmdEntryInterface.aidl
+|   |       |               `-- IRemoteCmdImterface.aidl
+|   |       |-- cpp
+|   |       |   |-- CMakeLists.txt
+|   |       |   |-- bzip2
+|   |       |   |-- libepoxy
+|   |       |   |-- libfontenc
+|   |       |   |-- libtirpc
+|   |       |   |-- libx11
+|   |       |   |-- libxau
+|   |       |   |-- libxcvt
+|   |       |   |-- libxdmcp
+|   |       |   |-- libxfont
+|   |       |   |-- libxkbfile
+|   |       |   |-- libxshmfence
+|   |       |   |-- libxtrans
+|   |       |   |-- lorie
+|   |       |   |   |-- InitInput.c
+|   |       |   |   |-- InitOutput.c
+|   |       |   |   |-- InputXKB.c
+|   |       |   |   |-- activity.c
+|   |       |   |   |-- buffer.c
+|   |       |   |   |-- buffer.h
+|   |       |   |   |-- clipboard.c
+|   |       |   |   |-- cmdentrypoint.c
+|   |       |   |   |-- fbconfigs.h
+|   |       |   |   |-- lorie.h
+|   |       |   |   |-- renderer.c
+|   |       |   |   |-- shm
+|   |       |   |   |   |-- LICENSE
+|   |       |   |   |   |-- README.md
+|   |       |   |   |   |-- shm.h
+|   |       |   |   |   `-- shmem.c
+|   |       |   |   `-- xshmfence.c
+|   |       |   |-- patches
+|   |       |   |   |-- Xtrans.patch
+|   |       |   |   |-- dix-config.h.in
+|   |       |   |   |-- libepoxy.patch
+|   |       |   |   |-- pixman.patch
+|   |       |   |   |-- x11.patch
+|   |       |   |   |-- xkbcomp.patch
+|   |       |   |   |-- xkbfile.patch
+|   |       |   |   `-- xserver.patch
+|   |       |   |-- pixman
+|   |       |   |-- recipes
+|   |       |   |   |-- Xau.cmake
+|   |       |   |   |-- Xdmcp.cmake
+|   |       |   |   |-- Xfont2.cmake
+|   |       |   |   |-- fontenc.cmake
+|   |       |   |   |-- md.cmake
+|   |       |   |   |-- pixman.cmake
+|   |       |   |   |-- tirpc.cmake
+|   |       |   |   |-- xkbcomp.cmake
+|   |       |   |   |-- xorgproto.cmake
+|   |       |   |   |-- xserver.cmake
+|   |       |   |   `-- xshmfence.cmake
+|   |       |   |-- xkbcomp
+|   |       |   |-- xorgproto
+|   |       |   `-- xserver
+|   |       |-- ic_launcher-web.png
+|   |       |-- java
+|   |       |   `-- com
+|   |       |       `-- termux
+|   |       |           |-- shared
+|   |       |           |   `-- termux
+|   |       |           |       `-- extrakeys
+|   |       |           |           |-- ExtraKeyButton.java
+|   |       |           |           |-- ExtraKeysConstants.java
+|   |       |           |           |-- ExtraKeysInfo.java
+|   |       |           |           |-- ExtraKeysView.java
+|   |       |           |           |-- SpecialButton.java
+|   |       |           |           `-- SpecialButtonState.java
+|   |       |           `-- x11
+|   |       |               |-- CmdEntryPoint.java
+|   |       |               |-- EditText.java
+|   |       |               |-- LoriePreferences.java
+|   |       |               |-- LorieView.java
+|   |       |               |-- MainActivity.java
+|   |       |               |-- input
+|   |       |               |   |-- InputEventSender.java
+|   |       |               |   |-- InputStrategyInterface.java
+|   |       |               |   |-- InputStub.java
+|   |       |               |   |-- RenderData.java
+|   |       |               |   |-- SwipeDetector.java
+|   |       |               |   |-- TapGestureDetector.java
+|   |       |               |   `-- TouchInputHandler.java
+|   |       |               `-- utils
+|   |       |                   |-- FullscreenWorkaround.java
+|   |       |                   |-- KeyInterceptor.java
+|   |       |                   |-- SamsungDexUtils.java
+|   |       |                   |-- TermuxX11ExtraKeys.java
+|   |       |                   `-- X11ToolbarViewPager.java
+|   |       `-- res
+|   |           |-- anim
+|   |           |   |-- slide_in_left.xml
+|   |           |   |-- slide_in_right.xml
+|   |           |   |-- slide_out_left.xml
+|   |           |   `-- slide_out_right.xml
+|   |           |-- drawable
+|   |           |   |-- ic_extra_key_arrow_down.xml
+|   |           |   |-- ic_extra_key_arrow_left.xml
+|   |           |   |-- ic_extra_key_arrow_right.xml
+|   |           |   |-- ic_extra_key_arrow_up.xml
+|   |           |   |-- ic_extra_key_keyboard.xml
+|   |           |   |-- ic_extra_key_settings.xml
+|   |           |   |-- ic_settings.xml
+|   |           |   |-- ic_x11_icon.xml
+|   |           |   |-- ic_zoom_in.xml
+|   |           |   |-- ic_zoom_out.xml
+|   |           |   |-- ic_zoom_reset.xml
+|   |           |   `-- mouse_buttons.xml
+|   |           |-- interpolator
+|   |           |   |-- launch_task_micro_alpha.xml
+|   |           |   `-- launch_task_micro_ydelta.xml
+|   |           |-- layout
+|   |           |   |-- extra_keys_config.xml
+|   |           |   |-- main_activity.xml
+|   |           |   |-- preference.xml
+|   |           |   |-- view_terminal_toolbar_extra_keys.xml
+|   |           |   `-- view_terminal_toolbar_text_input.xml
+|   |           |-- mipmap-anydpi-v26
+|   |           |   |-- ic_launcher.xml
+|   |           |   `-- ic_launcher_round.xml
+|   |           |-- mipmap-hdpi
+|   |           |   |-- ic_launcher.png
+|   |           |   |-- ic_launcher_background.png
+|   |           |   |-- ic_launcher_foreground.png
+|   |           |   |-- ic_launcher_monochrome.png
+|   |           |   `-- ic_launcher_round.png
+|   |           |-- mipmap-mdpi
+|   |           |   |-- ic_launcher.png
+|   |           |   |-- ic_launcher_background.png
+|   |           |   |-- ic_launcher_foreground.png
+|   |           |   |-- ic_launcher_monochrome.png
+|   |           |   `-- ic_launcher_round.png
+|   |           |-- mipmap-xhdpi
+|   |           |   |-- ic_launcher.png
+|   |           |   |-- ic_launcher_background.png
+|   |           |   |-- ic_launcher_foreground.png
+|   |           |   |-- ic_launcher_monochrome.png
+|   |           |   `-- ic_launcher_round.png
+|   |           |-- mipmap-xxhdpi
+|   |           |   |-- ic_launcher.png
+|   |           |   |-- ic_launcher_background.png
+|   |           |   |-- ic_launcher_foreground.png
+|   |           |   |-- ic_launcher_monochrome.png
+|   |           |   `-- ic_launcher_round.png
+|   |           |-- mipmap-xxxhdpi
+|   |           |   |-- ic_launcher.png
+|   |           |   |-- ic_launcher_background.png
+|   |           |   |-- ic_launcher_foreground.png
+|   |           |   |-- ic_launcher_monochrome.png
+|   |           |   `-- ic_launcher_round.png
+|   |           |-- values
+|   |           |   |-- arrays.xml
+|   |           |   |-- attrs.xml
+|   |           |   |-- dimens.xml
+|   |           |   |-- ic_launcher_background.xml
+|   |           |   |-- strings.xml
+|   |           |   `-- styles.xml
+|   |           `-- xml
+|   |               |-- accessibility_service_config.xml
+|   |               |-- keep.xml
+|   |               |-- preferences.xml
+|   |               `-- shortcuts.xml
+|   `-- testkey_untrusted.jks
+|-- build.gradle
+|-- build_termux_package
+|-- gradle
+|   `-- wrapper
+|       |-- gradle-wrapper.jar
+|       `-- gradle-wrapper.properties
+|-- gradle.properties
+|-- gradlew
+|-- gradlew.bat
+|-- settings.gradle
+|-- shell-loader
+|   |-- build.gradle
+|   |-- proguard-rules.pro
+|   |-- src
+|   |   `-- main
+|   |       |-- AndroidManifest.xml
+|   |       `-- java
+|   |           `-- com
+|   |               `-- termux
+|   |                   `-- x11
+|   |                       `-- Loader.java
+|   `-- stub
+|       |-- build.gradle
+|       `-- src
+|           `-- main
+|               |-- AndroidManifest.xml
+|               `-- java
+|                   `-- android
+|                       |-- app
+|                       |   |-- ActivityThread.java
+|                       |   |-- ContextImpl.java
+|                       |   `-- IActivityManager.java
+|                       `-- content
+|                           |-- IIntentReceiver.java
+|                           |-- IIntentSender.java
+|                           `-- pm
+|                               `-- IPackageManager.java
+|-- termux-x11
+`-- termux-x11-preference
+
+68 directories, 151 files

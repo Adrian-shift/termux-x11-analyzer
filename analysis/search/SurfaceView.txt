@@ -1,0 +1,2 @@
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:32:import android.view.SurfaceView;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/LorieView.java:336:public class LorieView extends SurfaceView implements InputStub {

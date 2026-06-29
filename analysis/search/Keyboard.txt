@@ -1,0 +1,73 @@
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:13:    <string name="extra_keys_config_desc">Here you can set value of extra-keys variable like in Termux app (read <a href="http://wiki.termux.com/wiki/Touch_Keyboard#Extra_Keys_Row">this</a>) and more \n
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:32:    <string name="lorie_pref_kbd">Keyboard</string>
+/root/projeto/termux-x11/app/src/main/res/values/strings.xml:46:    <string name="lorie_pref_Reseed_summary">The screen size will be adjusted while Soft Keyboard is open.</string>
+/root/projeto/termux-x11/app/src/main/cpp/patches/xserver.patch:123:     if (!IsKeyboardDevice(pDev))
+/root/projeto/termux-x11/app/src/main/cpp/patches/xkbcomp.patch:923:-            if ((result.xkb = XkbAllocKeyboard()) == NULL)
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:51:extern DeviceIntPtr lorieKeyboard;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:128:void lorieKeysymKeyboardEvent(KeySym keysym, int down);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:277:static unsigned lorieGetKeyboardState(void) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:280:	master = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:291:	state = lorieGetKeyboardState();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:301:	xkb = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT)->key->xkbInfo->desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:321:	state = lorieGetKeyboardState();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:325:	xkb = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT)->key->xkbInfo->desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:358:	state = lorieGetKeyboardState();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:364:	master = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:408:	state = lorieGetKeyboardState();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:419:	xkb = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT)->key->xkbInfo->desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:443:	state = lorieGetKeyboardState();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:449:	master = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:493:	xkb = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT)->key->xkbInfo->desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:580:	state = lorieGetKeyboardState();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:592:	xkb = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT)->key->xkbInfo->desc;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:686:	master = GetMaster(lorieKeyboard, KEYBOARD_OR_FLOAT);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:740: * lorieKeysymKeyboardEvent() - work out the best keycode corresponding
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:747:void lorieKeysymKeyboardEvent(KeySym keysym, int down) {
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:765:                QueueKeyboardEvents(lorieKeyboard, KeyRelease, i); // "keycode"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:787:    state = lorieGetKeyboardState();
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:914:        QueueKeyboardEvents(lorieKeyboard, KeyPress, shift_press); // "temp shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:924:            QueueKeyboardEvents(lorieKeyboard, KeyRelease, shift_release[i]); // "temp shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:935:        QueueKeyboardEvents(lorieKeyboard, KeyPress, level_three_press); // "temp level 3 shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:945:            QueueKeyboardEvents(lorieKeyboard, KeyRelease, level_three_release[i]); // "temp level 3 shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:949:    QueueKeyboardEvents(lorieKeyboard, KeyPress, keycode); // "keycode"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:967:        QueueKeyboardEvents(lorieKeyboard, KeyRelease, level_three_press); // "temp level 3 shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:970:			QueueKeyboardEvents(lorieKeyboard, KeyPress, level_three_release[i]); // "temp level 3 shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:975:		QueueKeyboardEvents(lorieKeyboard, KeyRelease, shift_press); // "temp shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InputXKB.c:978:			QueueKeyboardEvents(lorieKeyboard, KeyPress, shift_release[i]); // "temp shift"
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:33:extern DeviceIntPtr lorieMouse, lorieTouch, lorieKeyboard, loriePen, lorieEraser;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:36:void lorieKeysymKeyboardEvent(KeySym keysym, int down);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:381:                QueueKeyboardEvents(lorieKeyboard, e.key.state ? KeyPress : KeyRelease, e.key.key);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:386:                lorieKeysymKeyboardEvent(ks, TRUE);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/cmdentrypoint.c:387:                lorieKeysymKeyboardEvent(ks, FALSE);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitInput.c:44:__unused DeviceIntPtr lorieMouse, lorieTouch, lorieKeyboard, loriePen, lorieEraser;
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitInput.c:60:        InitKeyboardDeviceStruct(pDevice, NULL, NULL, NULL);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitInput.c:273:    lorieKeyboard = AddInputDevice(serverClient, lorieKeybdProc, TRUE);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitInput.c:276:    AssignTypeAndName(lorieKeyboard, MakeAtom(XI_KEYBOARD, sizeof(XI_KEYBOARD) - 1, TRUE), "Lorie keyboard");
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitInput.c:279:    ActivateDevice(lorieKeyboard, FALSE);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitInput.c:282:    EnableDevice(lorieKeyboard, TRUE);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitInput.c:285:    AttachDevice(NULL, lorieKeyboard, inputInfo.keyboard);
+/root/projeto/termux-x11/app/src/main/cpp/lorie/InitOutput.c:49:extern DeviceIntPtr lorieMouse, lorieKeyboard;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/FullscreenWorkaround.java:44:            int usableHeightSansKeyboard = content.getRootView().getHeight();
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/FullscreenWorkaround.java:45:            int heightDifference = usableHeightSansKeyboard - usableHeightNow;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/FullscreenWorkaround.java:46:            if (heightDifference > (usableHeightSansKeyboard/4)) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/FullscreenWorkaround.java:48:                frameLayoutParams.height = usableHeightSansKeyboard - heightDifference;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/FullscreenWorkaround.java:51:                frameLayoutParams.height = usableHeightSansKeyboard;
+/root/projeto/termux-x11/app/src/main/java/com/termux/shared/termux/extrakeys/ExtraKeysInfo.java:84: * For more info, check https://wiki.termux.com/wiki/Touch_Keyboard.
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/TermuxX11ExtraKeys.java:4:import static com.termux.x11.MainActivity.toggleKeyboardVisibility;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/TermuxX11ExtraKeys.java:52:    private final KeyCharacterMap mVirtualKeyboardKeyCharacterMap = KeyCharacterMap.load(KeyCharacterMap.VIRTUAL_KEYBOARD);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/TermuxX11ExtraKeys.java:168:            toggleKeyboardVisibility(mActivity);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/utils/TermuxX11ExtraKeys.java:178:                    KeyEvent[] events = mVirtualKeyboardKeyCharacterMap.getEvents(pasted.toString().toCharArray());
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:244:        AtomicBoolean externalKeyboardAvailable = new AtomicBoolean(false);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:253:                            ((device.supportsSource(InputDevice.SOURCE_KEYBOARD) && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC) ? ((isExternal(device) ? "external " : "") + "keyboard ") : "") +
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:259:                    if (device.supportsSource(InputDevice.SOURCE_KEYBOARD) && device.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC && isExternal(device))
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:260:                        externalKeyboardAvailable.set(true);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:263:        android.util.Log.d("DEVICES", "external keyboard connected " + externalKeyboardAvailable.get());
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:265:        MainActivity.getInstance().setExternalKeyboardConnected(externalKeyboardAvailable.get());
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:483:            case "toggle soft keyboard": return (key, down) -> { if (down) MainActivity.toggleKeyboardVisibility(mActivity); };
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/input/TouchInputHandler.java:833:            if (e.getScanCode() == KEY_BACK && e.getDevice().getKeyboardType() != KEYBOARD_TYPE_ALPHABETIC || e.getScanCode() == 0) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:88:    private static boolean externalKeyboardConnected = false;
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:839:    public static void toggleKeyboardVisibility(Context context) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:842:            android.util.Log.d("toggleKeyboardVisibility", "externalKeyboardConnected " + externalKeyboardConnected + " showIMEWhileExternalConnected " + showIMEWhileExternalConnected);
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:843:            if (!externalKeyboardConnected || showIMEWhileExternalConnected)
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:900:    public void setExternalKeyboardConnected(boolean connected) {
+/root/projeto/termux-x11/app/src/main/java/com/termux/x11/MainActivity.java:901:        externalKeyboardConnected = connected;
